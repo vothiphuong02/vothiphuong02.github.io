@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vo Thi Phuong — UX/UI Designer &amp; Developer</title>
+<meta name="description" content="Vo Thi Phuong — UX/UI designer and developer in Seoul. Mobile and fintech apps, research and marketing. Case studies: JRF Remittance, RHYTHM.ERROR, iuvocab.">
+<meta property="og:title" content="Vo Thi Phuong — Designing the space between">
+<meta property="og:description" content="UX/UI Designer & Developer · Research & Marketing · Seoul">
+<meta property="og:image" content="assets/photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1116;--ink2:#171B23;--paper:#F4F1EA;--card:#fff;--blue:#2F5BFF;--blue-lt:#8EA4FF;--coral:#FF6A4D;--violet:#5B3FC4;--muted:#545B68;--muted-dk:#A7AEBB;--line:#DAD5CA;--line-dk:#2A303D;--pad:clamp(20px,6vw,96px);--max:1280px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.02}
+h1{font-size:clamp(56px,11vw,168px);letter-spacing:-.04em;line-height:.92}
+h2{font-size:clamp(40px,6vw,88px)}
+h3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.01em;line-height:1.15}
+p{margin:0}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(80px,12vw,160px) 0;position:relative;overflow:hidden}
+.dark{background:var(--ink);color:#F1F2F5}
+.blue{background:var(--blue);color:#fff}
+.violet{background:#EFEAFB;color:#2E1F73}
+.micro{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.dim{color:var(--muted)}.dark .dim{color:var(--muted-dk)}.blue .dim{color:#C9D4FF}
+.accent{color:var(--blue)}.dark .accent{color:var(--blue-lt)}.coral{color:var(--coral)}
+.lead{font-size:clamp(20px,2vw,26px);line-height:1.45}
+.muted{color:var(--muted)}.dark .muted{color:var(--muted-dk)}.blue .muted{color:#E3E9FF}
+.runhead{display:flex;justify-content:space-between;gap:16px;padding-bottom:20px;margin-bottom:clamp(40px,6vw,72px);border-bottom:1.5px solid currentColor}
+.runhead,.runhead *{border-color:rgba(127,127,127,.35)}
+.grid{display:grid;gap:28px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.step{border-top:2px solid currentColor;padding-top:18px;display:flex;flex-direction:column;gap:10px}
+.dark .step{border-color:var(--line-dk)}.blue .step{border-color:#7F99FF}
+.step .n{font-family:'Space Grotesk';font-weight:700;color:var(--blue)}.dark .step .n{color:var(--blue-lt)}
+.card{background:var(--card);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.dark .card{background:var(--ink2)}
+.big{font-family:'Space Grotesk';font-weight:700;letter-spacing:-.03em;line-height:1}
+.phone{border:10px solid #0B0D12;border-radius:44px;overflow:hidden;background:#0B0D12;box-shadow:0 30px 60px rgba(14,17,22,.25);aspect-ratio:9/19.5}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot{border-radius:24px;object-fit:cover;width:100%}
+.pill{display:inline-block;font-size:14px;font-weight:600;padding:7px 16px;border-radius:99px;border:1.5px solid currentColor}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;padding:14px 24px;border-radius:99px;background:var(--blue);color:#fff;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);background:rgba(14,17,22,.72);backdrop-filter:blur(14px);color:#F1F2F5}
+nav .links{display:flex;gap:28px}
+nav a{text-decoration:none;font-size:14px;font-weight:500;opacity:.8}nav a:hover{opacity:1}
+.logo{font-family:'Space Grotesk';font-weight:700;letter-spacing:-.02em;opacity:1!important;font-size:18px}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(32px,5vw,80px);align-items:end}
+.hero img.portrait{width:100%;aspect-ratio:13/17;object-fit:cover;object-position:center 18%;border-radius:999px 999px 24px 24px}
+.fx{font-family:'Space Grotesk';font-weight:700;font-size:clamp(24px,2.6vw,36px)}
+/* index */
+.idx a{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1.5px solid var(--line-dk);text-decoration:none;transition:padding .25s}
+.idx a:hover{padding-left:16px}
+.idx .big{font-size:clamp(48px,6vw,88px)}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.line{height:4px;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.line.in{transform:scaleX(1)}
+.dot{width:28px;height:28px;border-radius:50%;background:var(--blue-lt);margin-top:-16px}
+.ghostnum{position:absolute;font-family:'Space Grotesk';font-weight:700;font-size:clamp(240px,40vw,560px);letter-spacing:-.06em;line-height:.8;color:#4A71FF;right:-2vw;bottom:-6vw;pointer-events:none;user-select:none}
+.alert{background:#fff;border-radius:24px;padding:28px;box-shadow:0 20px 40px rgba(14,17,22,.15);display:flex;flex-direction:column;gap:14px}
+.contacts .lead{font-size:clamp(17px,1.5vw,21px);overflow-wrap:anywhere}
+.contacts{grid-template-columns:1.5fr 1fr 1.3fr 1fr}
+@media (max-width:900px){.contacts{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.contacts{grid-template-columns:1fr}}
+footer{padding:40px 0;background:var(--ink);color:var(--muted-dk);font-size:14px}
+@media (max-width:900px){
+ .hero-grid,.g2{grid-template-columns:1fr}
+ .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav .links{display:none}
+ .idx a{grid-template-columns:72px 1fr}
+ .idx a .micro{display:none}
+ .stack-sm{flex-direction:column!important}
+}
+@media (max-width:560px){.g3,.g4,.g5{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rv,.line{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+<a class="logo" href="#top">Vo Thi Phuong</a>
+<div class="links"><a href="#work">Work</a><a href="#jrf">JRF</a><a href="#rhythm">RHYTHM.ERROR</a><a href="#iuvocab">iuvocab</a><a href="#contact">Contact</a></div>
+</nav>
+
+<!-- HERO -->
+<section class="dark hero" id="top">
+<div class="wrap" style="width:100%">
+<div class="runhead"><span class="micro dim">Portfolio · 2026</span><span class="micro dim">디자이너 · Nhà thiết kế · Designer</span></div>
+<div class="hero-grid">
+<div>
+<h1 class="rv">Designing<br>the space<br><span class="serif accent">between.</span></h1>
+<div class="rv d2" style="margin-top:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<div><h3>Vo Thi Phuong</h3><p class="muted">UX/UI Designer &amp; Developer · Research &amp; Marketing · Seoul</p></div>
+<p class="fx">₩ <span class="accent">——→</span> ₫</p>
+</div>
+<div class="rv d3" style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap">
+<a class="btn" href="#work">See my work ↓</a>
+<a class="btn ghost" href="cv.pdf" download>Download CV</a>
+</div>
+</div>
+<img class="portrait rv d1" src="assets/photo.jpg" alt="Portrait of Vo Thi Phuong">
+</div>
+</div>
+</section>
+
+<!-- BETWEEN -->
+<section id="about">
+<div class="wrap">
+<div class="runhead"><span class="micro">About</span><span class="micro dim">02</span></div>
+<h2 class="rv">I do my best work <span class="serif accent">in between.</span></h2>
+<div class="grid g3" style="margin-top:56px">
+<div class="step rv"><span class="n">↔ Languages</span><h3>Vietnamese, Korean, English</h3><p class="muted">Native Vietnamese, TOPIK 5 Korean at work, English every day. I design for people reading in their second language.</p></div>
+<div class="step rv d1"><span class="n">↔ Design &amp; code</span><h3>Figma to Android to React</h3><p class="muted">When an idea needs to ship, I build it. What I hand off, I know can be built.</p></div>
+<div class="step rv d2"><span class="n">↔ Business &amp; people</span><h3>Marketing, CS, then UX</h3><p class="muted">I hear what users struggle with in CS before it reaches a ticket, and design from there.</p></div>
+</div>
+<div class="grid g4 rv" style="margin-top:72px;padding-top:40px;border-top:2px solid var(--ink)">
+<div><p class="big" style="font-size:clamp(44px,5vw,72px)">2.5<span class="accent">yrs</span></p><p class="muted">designing a live fintech app</p></div>
+<div><p class="big" style="font-size:clamp(44px,5vw,72px)">160<span class="accent">+</span></p><p class="muted">app screens designed</p></div>
+<div><p class="big" style="font-size:clamp(44px,5vw,72px)">장려상</p><p class="muted">UNCHARTED exhibition, 2026</p></div>
+<div><p class="big" style="font-size:clamp(44px,5vw,72px)">1<span class="accent">×</span></p><p class="muted">app built and launched alone</p></div>
+</div>
+</div>
+</section>
+
+<!-- INDEX -->
+<section class="dark" id="work">
+<div class="wrap">
+<div class="runhead"><span class="micro">Selected work</span><span class="micro dim">03</span></div>
+<div class="idx">
+<a href="#jrf" class="rv"><span class="big accent">01</span><div><h3 style="font-size:clamp(28px,3.4vw,48px)">JRF Remittance</h3><p class="muted">Redesigning a live money-transfer app</p></div><span class="micro dim">Fintech · 2024–now</span></a>
+<a href="#rhythm" class="rv d1"><span class="big coral">02</span><div><h3 style="font-size:clamp(28px,3.4vw,48px)">RHYTHM.ERROR</h3><p class="muted">An award-winning interactive installation</p></div><span class="micro dim">Interaction · 2026</span></a>
+<a href="#iuvocab" class="rv d2"><span class="big" style="color:#B9A8FF">03</span><div><h3 style="font-size:clamp(28px,3.4vw,48px)">iuvocab</h3><p class="muted">A learning app I designed and built alone</p></div><span class="micro dim">Product · Solo</span></a>
+<a href="#more" class="rv d3" style="border-bottom:0"><span class="big" style="color:#5D6475">04</span><div><h3 style="font-size:clamp(28px,3.4vw,48px)">More work</h3><p class="muted">Concepts, 3D, games and growth</p></div><span class="micro dim">2022–2025</span></a>
+</div>
+</div>
+</section>
+
+<!-- JRF COVER -->
+<section class="blue" id="jrf">
+<span class="ghostnum" aria-hidden="true">01</span>
+<div class="wrap" style="position:relative">
+<div class="runhead"><span class="micro">Case study 01</span><span class="micro dim">Fintech · iOS &amp; Android</span></div>
+<div class="hero-grid" style="align-items:center">
+<div>
+<h1 class="rv" style="font-size:clamp(56px,9vw,136px)">JRF<br>Remittance</h1>
+<p class="lead rv d1" style="margin-top:32px;max-width:620px">A live app that sends money from Korea to 80+ countries. I redesigned it end to end, from sign-up to the safety net.</p>
+<div class="grid g2 rv d2" style="margin-top:40px;gap:20px 40px;max-width:640px">
+<div><p class="micro dim">Role</p><p style="font-weight:600">UX/UI Designer → Assistant Manager</p></div>
+<div><p class="micro dim">Timeline</p><p style="font-weight:600">Jun 2024 – now</p></div>
+<div><p class="micro dim">Team</p><p style="font-weight:600">Korean stakeholders, developers, CS</p></div>
+<div><p class="micro dim">Tools</p><p style="font-weight:600">Figma, shared component library</p></div>
+</div>
+</div>
+<img class="shot rv d1" src="assets/jrf-promo.jpg" alt="The redesigned JRF app on a phone" style="aspect-ratio:27/35;box-shadow:0 40px 80px rgba(14,17,22,.3)">
+</div>
+</div>
+</section>
+
+<!-- CONTEXT -->
+<section>
+<div class="wrap">
+<div class="runhead"><span class="micro"><span class="accent">01</span> JRF Remittance</span><span class="micro dim">Context</span></div>
+<div class="grid g2" style="gap:clamp(40px,6vw,96px);align-items:center">
+<div class="grid g2 rv" style="gap:40px 32px">
+<div class="step"><p class="big" style="font-size:clamp(56px,6vw,96px)">80<span class="accent">+</span></p><p class="muted">countries money can be sent to</p></div>
+<div class="step"><p class="big" style="font-size:clamp(56px,6vw,96px)">11<span class="accent">+</span></p><p class="muted">languages in the app</p></div>
+<div class="step"><p class="big" style="font-size:clamp(56px,6vw,96px)">76K<span class="accent">+</span></p><p class="muted">Android installs (estimate)</p></div>
+<div class="step"><p class="big" style="font-size:clamp(56px,6vw,96px)">24/7</p><p class="muted">licensed remittance service</p></div>
+</div>
+<div class="rv d1">
+<h2 style="font-size:clamp(36px,4.6vw,68px)">Money, paperwork and a <span class="serif accent">second language,</span> on one small screen.</h2>
+<p class="muted" style="margin-top:28px">Most users are foreign residents sending money to family. They read Korean as a second language, must prove their identity with a passport or ARC, and re-check it when documents expire. Every rule is legal; every screen has to feel simple anyway.</p>
+<p class="muted" style="margin-top:20px;font-size:14px">Sources: JRF Korea App Store listing; AppGoblin Android estimate.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BEFORE -->
+<section class="dark">
+<div class="wrap">
+<div class="runhead"><span class="micro"><span class="accent">01</span> JRF Remittance</span><span class="micro dim">Before</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<h2 class="rv">Where we <span class="serif coral">started.</span></h2>
+<p class="micro dim">Public App Store screenshots</p>
+</div>
+<div class="grid g4" style="margin-top:56px;gap:32px">
+<div class="rv"><div class="phone"><img src="assets/jrf-old-1.jpg" alt="Old JRF welcome screen"></div><p class="muted" style="margin-top:18px">A blank start: two buttons and no reason to stay.</p></div>
+<div class="rv d1"><div class="phone"><img src="assets/jrf-old-2.jpg" alt="Old JRF dashboard with four equal tiles"></div><p class="muted" style="margin-top:18px">Four equal tiles: every action looks equally important.</p></div>
+<div class="rv d2"><div class="phone"><img src="assets/jrf-old-3.jpg" alt="Old JRF rates calculator"></div><p class="muted" style="margin-top:18px">Rates live in a separate calculator, away from sending.</p></div>
+<div class="rv d3"><div class="phone"><img src="assets/jrf-old-4.jpg" alt="Old JRF beneficiary list"></div><p class="muted" style="margin-top:18px">Long lists with little to guide the eye.</p></div>
+</div>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section>
+<div class="wrap">
+<div class="runhead"><span class="micro"><span class="accent">01</span> JRF Remittance</span><span class="micro dim">Process</span></div>
+<h2 class="rv">From a Korean brief to a <span class="serif accent">buildable</span> screen.</h2>
+<div class="grid g5" style="margin-top:56px;gap:28px">
+<div class="step rv"><span class="n">01</span><h3>Clarify</h3><p class="muted">Gather requirements with Korean stakeholders; confirm legal and technical limits.</p></div>
+<div class="step rv d1"><span class="n">02</span><h3>Research</h3><p class="muted">Study other remittance apps for patterns users already know.</p></div>
+<div class="step rv d2"><span class="n">03</span><h3>Map</h3><p class="muted">Draw every path, errors and document re-checks included, before any screen.</p></div>
+<div class="step rv d3"><span class="n">04</span><h3>Design</h3><p class="muted">Wireframes first, then hi-fi UI from shared components.</p></div>
+<div class="step rv d3"><span class="n">05</span><h3>Hand off</h3><p class="muted">Walk developers through it; CS feedback feeds the next round.</p></div>
+</div>
+<div class="card rv" style="background:var(--ink);color:#F1F2F5;flex-direction:row;align-items:center;gap:28px;margin-top:48px">
+<span class="big" style="font-size:56px;color:var(--blue-lt)">↻</span>
+<p class="lead">My Marketing &amp; CS role closes the loop: I hear what confuses users, then fix it in the next release.</p>
+</div>
+</div>
+</section>
+
+<!-- SCOPE -->
+<section class="dark">
+<div class="wrap">
+<div class="runhead"><span class="micro"><span class="accent">01</span> JRF Remittance</span><span class="micro dim">Scope</span></div>
+<h2 class="rv">160+ screens. <span class="serif accent">Eight journeys.</span></h2>
+<div class="grid g4" style="margin-top:56px;gap:20px">
+<div class="card rv"><span class="micro dim">A</span><h3>Sign up &amp; login</h3><p class="muted">Email, Apple, Facebook or phone; a simple numeric password.</p></div>
+<div class="card rv d1"><span class="micro dim">B</span><h3>ID check &amp; RE-KYC</h3><p class="muted">Passport or ARC photo, re-checks when documents expire.</p></div>
+<div class="card rv d2"><span class="micro dim">C</span><h3>Wallet</h3><p class="muted">Top up, send to the wallet or a Korean bank account.</p></div>
+<div class="card rv d3"><span class="micro dim">D</span><h3>Remittance</h3><p class="muted">Live rates, offers, coupons, confirmation, history.</p></div>
+<div class="card rv"><span class="micro dim">E</span><h3>Prepaid card</h3><p class="muted">Application flow and the physical card face.</p></div>
+<div class="card rv d1"><span class="micro dim">F</span><h3>Virtual account</h3><p class="muted">Add one with an ARC or a passport.</p></div>
+<div class="card rv d2"><span class="micro dim">G</span><h3>Profile</h3><p class="muted">Language, password, document status.</p></div>
+<div class="card rv d3" style="background:#2A1A18"><span class="micro coral">H</span><h3>Safety &amp; errors</h3><p class="muted">Fraud alerts, error states, recovery paths.</p></div>
+</div>
+</div>
+</section>
+
+<!-- AFTER -->
+<section>
+<div class="wrap">
+<div class="runhead"><span class="micro"><span class="accent">01</span> JRF Remittance</span><span class="micro dim">After</span></div>
+<div class="grid g2" style="gap:clamp(40px,6vw,96px);align-items:center">
+<div class="grid g2 rv" style="gap:20px;align-items:center">
+<div class="card" style="padding:14px;box-shadow:0 30px 60px rgba(14,17,22,.1)"><img src="assets/jrf-flow.jpg" alt="Redesigned JRF flow in Figma: login, numeric password keypad and a home screen with the wallet balance" style="width:100%;object-fit:contain"></div>
+<img class="shot" src="assets/jrf-promo.jpg" alt="Redesigned JRF login on a phone" style="aspect-ratio:27/35;box-shadow:0 30px 60px rgba(14,17,22,.1)">
+</div>
+<div class="rv d1">
+<h2>The <span class="serif accent">redesign.</span></h2>
+<div class="grid" style="margin-top:36px;gap:20px">
+<div class="step"><h3>Wallet first</h3><p class="muted">Home opens on the balance; actions follow.</p></div>
+<div class="step"><h3>One-thumb login</h3><p class="muted">A simple numeric password, shipped in app v2.2.2.</p></div>
+<div class="step"><h3>Four ways in</h3><p class="muted">Email, Apple, Facebook or phone number.</p></div>
+<div class="step"><h3>Guided ID checks</h3><p class="muted">Photo capture for passport or ARC, re-checks on expiry.</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ITERATION -->
+<section class="dark">
+<div class="wrap">
+<div class="runhead"><span class="micro"><span class="accent">01</span> JRF Remittance</span><span class="micro dim">Iteration</span></div>
+<h2 class="rv">Two years, <span class="serif accent">one screen at a time.</span></h2>
+<div style="margin-top:64px">
+<div class="line"></div>
+<div class="grid g5" style="gap:28px">
+<div class="rv"><div class="dot"></div><p class="micro dim" style="margin-top:18px">2024</p><h3 style="margin-top:8px">First version</h3><p class="muted" style="margin-top:8px">Sign-up and send-money flows, auto debit included.</p></div>
+<div class="rv d1"><div class="dot"></div><p class="micro dim" style="margin-top:18px">May 2025</p><h3 style="margin-top:8px">New system</h3><p class="muted" style="margin-top:8px">New colors and components, explored in many rounds.</p></div>
+<div class="rv d2"><div class="dot"></div><p class="micro dim" style="margin-top:18px">Jun 2025</p><h3 style="margin-top:8px">Home × 8</h3><p class="muted" style="margin-top:8px">The main screen, reworked from version 2 to 8.</p></div>
+<div class="rv d3"><div class="dot"></div><p class="micro dim" style="margin-top:18px">Jun 2025</p><h3 style="margin-top:8px">Full flow</h3><p class="muted" style="margin-top:8px">Wallet and card mapped end to end in 78 screens.</p></div>
+<div class="rv d3"><div class="dot" style="background:var(--coral)"></div><p class="micro dim" style="margin-top:18px">2026</p><h3 style="margin-top:8px">Trust &amp; safety</h3><p class="muted" style="margin-top:8px">RE-KYC and in-app fraud alerts.</p></div>
+</div>
+</div>
+<div class="rv stack-sm" style="display:flex;gap:40px;align-items:center;margin-top:72px;padding-top:40px;border-top:1.5px solid var(--line-dk)">
+<span class="big" style="font-size:clamp(72px,9vw,120px);color:var(--blue-lt)">220+</span>
+<p class="lead">uses of one shared Button. Navigation, list rows, a numeric keypad and bank icons are shared the same way, so every new screen starts consistent.</p>
+</div>
+</div>
+</section>
+
+<!-- SAFETY -->
+<section>
+<div class="wrap">
+<div class="runhead"><span class="micro"><span class="accent">01</span> JRF Remittance</span><span class="micro dim">UX writing · Safety</span></div>
+<div class="grid g2" style="gap:clamp(40px,6vw,120px);align-items:center">
+<div class="rv">
+<h2>A warning people <span class="serif coral">actually read.</span></h2>
+<p class="lead" style="margin-top:28px">Voice-phishing gangs ask foreign residents to move money for them “for a commission”. Those who agree can lose their accounts, or worse.</p>
+<p class="muted" style="margin-top:20px">I placed an in-app alert where money moves: the start page, home and a key transaction screen. I wrote three versions, each shorter than the last, until one line was left.</p>
+<div class="pills" style="margin-top:28px"><span class="pill" style="text-decoration:line-through;opacity:.5">v1 · paragraph</span><span class="pill" style="text-decoration:line-through;opacity:.5">v2 · bullet list</span><span class="pill" style="background:var(--ink);color:#fff;border-color:var(--ink)">v3 · one line</span></div>
+</div>
+<div class="rv d1" style="display:flex;justify-content:center">
+<div class="phone" style="width:min(340px,100%);background:#E9ECF3;display:flex;align-items:center;padding:20px">
+<div class="alert">
+<p style="font-family:'Space Grotesk';font-weight:700;font-size:22px;color:#D23A1E">⚠ Fraud alert</p>
+<p style="font-size:22px;font-weight:600;line-height:1.35">Do NOT transfer money for others, even for a commission.</p>
+<p style="background:var(--blue);color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:600">I understand</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- OUTCOME -->
+<section class="blue">
+<div class="wrap">
+<div class="runhead"><span class="micro">01 JRF Remittance</span><span class="micro dim">Outcome</span></div>
+<h2 class="rv">What shipped, <span class="serif">what I learned.</span></h2>
+<div class="grid g2" style="margin-top:56px;gap:clamp(40px,6vw,96px)">
+<div class="rv">
+<p class="micro dim" style="margin-bottom:20px">Shipped</p>
+<p class="lead" style="margin-bottom:16px">✓ Simple-password login, live in app v2.2.2</p>
+<p class="lead" style="margin-bottom:16px">✓ 160+ screens designed and handed off</p>
+<p class="lead">✓ One component library behind every screen</p>
+</div>
+<div class="rv d1 grid" style="gap:22px">
+<p class="micro dim">Learned</p>
+<div class="step"><h3>Write for second-language readers</h3><p class="muted">Short words beat clever ones, most of all near money.</p></div>
+<div class="step"><h3>Design the errors first</h3><p class="muted">Expired documents and failed transfers are where trust is won.</p></div>
+<div class="step"><h3>Shared parts make change cheap</h3><p class="muted">When rules changed, components let us update fast.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- RHYTHM -->
+<section class="dark" id="rhythm" style="padding:0;min-height:90vh;display:flex;align-items:flex-end">
+<img src="assets/rhythm.jpg" alt="Still from RHYTHM.ERROR: a red figure standing in fog" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div class="wrap" style="position:relative;width:100%;padding-bottom:clamp(48px,8vw,96px)">
+<div class="runhead" style="border-color:rgba(255,255,255,.2)"><span class="micro coral">Case study 02</span><span class="micro dim">Interactive installation · 2026</span></div>
+<div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<div style="max-width:760px"><h2 style="font-size:clamp(36px,5vw,64px)">Encouragement Award <span class="serif coral">(장려상)</span></h2><p style="color:#D6DAE3;margin-top:14px">UNCHARTED, 25th Global Media Graduation Exhibition, Soongsil University · Team KeenVortex Prism · My role: Developer &amp; Interaction Design</p></div>
+<span class="big coral" style="font-size:clamp(96px,14vw,200px)">02</span>
+</div>
+</div>
+</section>
+
+<section class="dark">
+<div class="wrap">
+<div class="runhead"><span class="micro"><span class="coral">02</span> RHYTHM.ERROR</span><span class="micro dim">Concept &amp; role</span></div>
+<div class="grid" style="grid-template-columns:1.5fr 1fr;gap:clamp(40px,6vw,96px);align-items:start" id="rgrid">
+<div>
+<p class="serif rv" style="font-size:clamp(32px,4vw,56px);line-height:1.15;color:#fff">“In a world driven by algorithms, it is these moments of <span class="coral">misalignment</span> that remind us we are still truly alive.”</p>
+<p class="micro dim rv d1" style="margin-top:20px">— Vo Thi Phuong, artist statement</p>
+<div class="grid g4 rv d2" style="margin-top:48px;gap:20px">
+<div class="step"><span class="n coral">I · Primitive</span><p class="muted">Sound and light move together.</p></div>
+<div class="step"><span class="n coral">II · Controlled</span><p class="muted">Light follows the viewer’s body.</p></div>
+<div class="step"><span class="n coral">III · Rendered</span><p class="muted">The room turns into data.</p></div>
+<div class="step"><span class="n coral">IV · Error</span><p class="muted">Signals break when tech outruns us.</p></div>
+</div>
+<p class="muted rv d3" style="margin-top:36px">I built the interaction: how the work senses movement and answers it.</p>
+<div class="rv d3" style="margin-top:24px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" style="background:var(--coral)" href="https://www.youtube.com/watch?v=bpRMk1tvrog" target="_blank" rel="noopener">▶ Watch the video</a><a class="btn ghost" href="https://keenvortexprism.github.io/" target="_blank" rel="noopener">Project site</a></div>
+</div>
+<img class="shot rv d1" src="assets/certificate.jpg" alt="Encouragement Award certificate for team KeenVortex Prism, UNCHARTED exhibition, May 29, 2026">
+</div>
+</div>
+</section>
+
+<!-- IUVOCAB -->
+<section class="violet" id="iuvocab">
+<div class="wrap">
+<div class="runhead"><span class="micro" style="color:var(--violet)">Case study 03</span><span class="micro" style="opacity:.6">Product · Solo · Live</span></div>
+<div class="grid g2" style="gap:clamp(40px,6vw,80px);align-items:center">
+<div>
+<h1 class="rv" style="font-size:clamp(64px,10vw,150px)">iuvocab</h1>
+<p class="lead rv d1" style="margin-top:28px">When I tutored high-school English, my students’ problem wasn’t learning words. It was <span class="serif" style="color:var(--violet);font-size:1.25em">keeping them.</span> A week later, most were gone.</p>
+<p class="rv d2" style="margin-top:20px;opacity:.8">So I designed and built, alone, a free app for Vietnamese learners that brings each word back right before it’s forgotten.</p>
+<a class="btn rv d3" style="margin-top:32px;background:var(--violet)" href="https://iuvocab.web.app/" target="_blank" rel="noopener">Try iuvocab →</a>
+</div>
+<div class="grid g3 rv d1" style="gap:16px;align-items:center">
+<div class="phone"><img src="assets/iuvocab-splash.jpg" alt="iuvocab splash with the sleeping mascot"></div>
+<div class="phone" style="transform:translateY(-40px)"><img src="assets/iuvocab-home.jpg" alt="iuvocab home with the word of the day"></div>
+<div class="phone"><img src="assets/iuvocab-card.jpg" alt="iuvocab flashcard for the word buy"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="runhead"><span class="micro"><span style="color:var(--violet)">03</span> iuvocab</span><span class="micro dim">Design decisions</span></div>
+<div class="grid" style="grid-template-columns:minmax(0,320px) 1fr;gap:clamp(40px,6vw,96px);align-items:center" id="igrid">
+<div class="phone rv"><img src="assets/iuvocab-setup.jpg" alt="iuvocab setup, step 1 of 5: choose your level"></div>
+<div>
+<h2 class="rv">Calm, bilingual, <span class="serif" style="color:var(--violet)">timed to memory.</span></h2>
+<div class="grid g2 rv d1" style="margin-top:40px;gap:28px 40px">
+<div class="step"><h3>A softer start</h3><p class="muted">The sleeping “bé u” mascot makes study feel like play.</p></div>
+<div class="step"><h3>5-step setup</h3><p class="muted">Level, goal, voice and pace set the path; every step can be skipped.</p></div>
+<div class="step"><h3>Bilingual cards</h3><p class="muted">IPA, A1–C1 level, Vietnamese and English meanings, examples, audio.</p></div>
+<div class="step"><h3>Smart review</h3><p class="muted">A scheduler brings each word back before you forget it.</p></div>
+</div>
+<div class="pills rv d2" style="margin-top:32px"><span class="pill">React</span><span class="pill">Vite</span><span class="pill">Tailwind</span><span class="pill">Firebase</span><span class="pill">Web Speech API</span><span class="pill">PWA</span><span class="pill">16 topics</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MORE -->
+<section class="dark" id="more">
+<div class="wrap">
+<div class="runhead"><span class="micro"><span style="color:#5D6475">04</span> More work</span><span class="micro dim">Product concepts</span></div>
+<div class="grid g2" style="gap:40px">
+<div class="rv">
+<img class="shot" src="assets/phoriah.jpg" alt="Phoriah app screens" style="aspect-ratio:16/10;object-fit:contain;background:#05070B">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:24px;gap:12px;flex-wrap:wrap"><h3 style="font-size:clamp(28px,3vw,40px)">Phoriah</h3><span class="micro dim">Concept · UX/UI · Android</span></div>
+<p class="muted" style="margin-top:10px">A Gen Z social app for tarot and MBTI tests. Graduation project, Feb–Sep 2025: I came up with the idea, designed it and built the Android app with the team.</p>
+</div>
+<div class="rv d1">
+<img class="shot" src="assets/tiktok.jpg" alt="TikTok concept screens" style="aspect-ratio:16/10;object-fit:contain;background:#DCE9FB">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:24px;gap:12px;flex-wrap:wrap"><h3 style="font-size:clamp(28px,3vw,40px)">TikTok, unbiased</h3><span class="micro dim">Concept · UI</span></div>
+<p class="muted" style="margin-top:10px">Feeds learn what we watch, then show us only that. This concept asks what you are curious about, so you can steer your own feed.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="runhead"><span class="micro"><span style="color:#5D6475">04</span> More work</span><span class="micro dim">Build · 3D · Growth</span></div>
+<div class="grid" style="grid-template-columns:1fr minmax(0,340px);gap:clamp(40px,6vw,96px);align-items:center" id="mgrid">
+<div>
+<h2 class="rv" style="margin-bottom:32px">Also <span class="serif accent">on the bench.</span></h2>
+<div class="rv d1" style="display:grid;grid-template-columns:200px 1fr;gap:16px 32px;align-items:baseline;padding:20px 0;border-top:2px solid var(--ink)"><h3>Ing.ko</h3><p class="muted">Android app for the foreign community in Korea. Freelance developer, Oct 2024 – May 2025.</p></div>
+<div class="rv d1" style="display:grid;grid-template-columns:200px 1fr;gap:16px 32px;align-items:baseline;padding:20px 0;border-top:2px solid var(--ink)"><h3>3D &amp; games</h3><p class="muted">A 3D game in Unity, a living room in Maya (A+), a horror game in C++ and OpenGL.</p></div>
+<div class="rv d2" style="display:grid;grid-template-columns:200px 1fr;gap:16px 32px;align-items:baseline;padding:20px 0;border-top:2px solid var(--ink)"><h3>Animation</h3><p class="muted">Characters and motion in Blender for a client’s graduation show, 2022–2023.</p></div>
+<div class="rv d2" style="display:grid;grid-template-columns:200px 1fr;gap:16px 32px;align-items:baseline;padding:20px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)"><h3>Growth</h3><p class="muted">Grew company and personal channels on TikTok, Facebook and YouTube to 30,000+ followers.</p></div>
+</div>
+<img class="shot rv d1" src="assets/ingko.jpg" alt="Ing.ko app on two phones">
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="dark" id="contact">
+<div class="wrap">
+<div class="runhead"><span class="micro dim">Thank you · 감사합니다 · Cảm ơn</span><span class="micro dim">2026</span></div>
+<h1 class="rv" style="font-size:clamp(48px,9vw,132px)">Let’s design<br>the space <span class="serif accent">between,</span><br>together.</h1>
+<div class="grid g4 rv d1 contacts" style="margin-top:72px;padding-top:32px;border-top:1.5px solid var(--line-dk);gap:28px">
+<div><p class="micro dim">Email</p><a class="lead" href="mailto:vothiphuongnvx@gmail.com" style="text-decoration:none">vothiphuongnvx@gmail.com</a></div>
+<div><p class="micro dim">Phone</p><a class="lead" href="tel:+821057171804" style="text-decoration:none">+82 10-5717-1804</a></div>
+<div><p class="micro dim">LinkedIn</p><a class="lead" href="https://linkedin.com/in/phuong-vo-602670255" target="_blank" rel="noopener" style="text-decoration:none">in/phuong-vo-602670255</a></div>
+<div><p class="micro dim">GitHub</p><a class="lead" href="https://github.com/VOTHIPHUONG" target="_blank" rel="noopener" style="text-decoration:none">VOTHIPHUONG</a></div>
+</div>
+<div class="rv d2" style="margin-top:48px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="mailto:vothiphuongnvx@gmail.com">Say hello →</a><a class="btn ghost" href="cv.pdf" download>Download CV</a></div>
+</div>
+</section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>© 2026 Vo Thi Phuong · Seoul, Korea</span><span>₩ → ₫</span></div></footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv,.line');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+  function fit(){var w=window.innerWidth<900;['rgrid','igrid','mgrid'].forEach(function(id){var g=document.getElementById(id);if(!g)return;if(!g.dataset.cols)g.dataset.cols=g.style.gridTemplateColumns;g.style.gridTemplateColumns=w?'1fr':g.dataset.cols;});}
+  window.addEventListener('resize',fit);fit();
+})();
+</script>
+</body>
+</html>
