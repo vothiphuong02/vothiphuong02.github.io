@@ -90,13 +90,43 @@ footer{padding:40px 0;background:var(--ink);color:var(--muted-dk);font-size:14px
 }
 @media (max-width:560px){.g3,.g4,.g5{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.rv,.line{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* cv */
+nav a.cvlink{opacity:1;border:1.5px solid rgba(241,242,245,.5);padding:6px 14px;border-radius:99px;margin:-7px 0}
+nav a.cvlink:hover{background:#F1F2F5;color:var(--ink)}
+.cv-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,6vw,96px);align-items:center}
+.cv-stack{position:relative;height:clamp(380px,46vw,600px);cursor:zoom-in;border:0;background:none;padding:0;width:100%;display:block}
+.cv-stack img{position:absolute;width:62%;aspect-ratio:210/297;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 30px 60px rgba(14,17,22,.22),0 0 0 1px rgba(14,17,22,.06);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cv-stack img:nth-child(1){left:4%;top:6%;transform:rotate(-5deg)}
+.cv-stack img:nth-child(2){right:4%;top:0;transform:rotate(4deg)}
+.cv-stack:hover img:nth-child(1){transform:rotate(-8deg) translate(-12px,6px)}
+.cv-stack:hover img:nth-child(2){transform:rotate(6deg) translate(12px,-6px)}
+.cv-stack .tag{position:absolute;left:50%;bottom:0;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:10px 18px;border-radius:99px;white-space:nowrap;box-shadow:0 10px 24px rgba(14,17,22,.25)}
+.cv-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 36px;margin-top:36px;padding-top:24px;border-top:1.5px solid var(--line)}
+.cv-facts .big{font-size:clamp(28px,3vw,40px);color:var(--blue)}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+button.btn.ghost{border:1.5px solid currentColor}
+.cvv{position:fixed;inset:0;z-index:100;background:rgba(10,12,16,.92);backdrop-filter:blur(6px);display:none;flex-direction:column}
+.cvv.open{display:flex}
+.cvv-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(12px,3vw,32px);color:#F1F2F5;border-bottom:1px solid var(--line-dk);flex-wrap:wrap}
+.cvv-bar .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cvv-bar .btn{padding:10px 18px;font-size:15px}
+.cvv-x{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(241,242,245,.4);background:none;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+.cvv-x:hover{background:#fff;color:var(--ink)}
+.cvv-body{flex:1;overflow:auto;padding:clamp(16px,3vw,40px) 12px 60px;display:flex;flex-direction:column;align-items:center;gap:24px;overscroll-behavior:contain}
+.cvv-body img{width:min(900px,100%);height:auto;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.5);background:#fff}
+.cvv-body .pg{color:var(--muted-dk);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:-14px}
+body.lock{overflow:hidden}
+@media (max-width:560px){.cv-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}.cv-facts .big{font-size:24px;white-space:nowrap}}
+.cvlink-m{display:none}
+@media (max-width:900px){nav .cvlink-m{display:inline-block}.cv-grid{grid-template-columns:1fr}.cv-stack{height:clamp(340px,110vw,520px)}.cvv-bar .hide-sm{display:none}}
 </style>
 </head>
 <body>
 
 <nav>
 <a class="logo" href="#top">Vo Thi Phuong</a>
-<div class="links"><a href="#work">Work</a><a href="#jrf">JRF</a><a href="#rhythm">RHYTHM.ERROR</a><a href="#iuvocab">iuvocab</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#work">Work</a><a href="#jrf">JRF</a><a href="#rhythm">RHYTHM.ERROR</a><a href="#iuvocab">iuvocab</a><a href="#contact">Contact</a><a class="cvlink" href="#cv">CV ↓</a></div>
+<a class="cvlink cvlink-m" href="#cv">CV ↓</a>
 </nav>
 
 <!-- HERO -->
@@ -112,7 +142,7 @@ footer{padding:40px 0;background:var(--ink);color:var(--muted-dk);font-size:14px
 </div>
 <div class="rv d3" style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap">
 <a class="btn" href="#work">See my work ↓</a>
-<a class="btn ghost" href="cv.html" target="_blank" rel="noopener">View CV ↗</a><a class="btn ghost" href="cv.pdf" download="CV - Vo Thi Phuong.pdf">Download CV ↓</a>
+<button class="btn ghost" type="button" data-cv-open>Read CV</button><a class="btn ghost" href="cv.pdf" download="CV - Vo Thi Phuong.pdf">Download CV ↓</a>
 </div>
 </div>
 <img class="portrait rv d1" src="assets/photo.jpg" alt="Portrait of Vo Thi Phuong">
@@ -444,6 +474,33 @@ footer{padding:40px 0;background:var(--ink);color:var(--muted-dk);font-size:14px
 </div>
 </section>
 
+<!-- CV -->
+<section id="cv">
+<div class="wrap">
+<div class="runhead"><span class="micro"><span style="color:#5D6475">05</span> Résumé</span><span class="micro dim">2 pages · PDF</span></div>
+<div class="cv-grid">
+<div>
+<h2 class="rv">My CV,<br>in <span class="serif accent">two pages.</span></h2>
+<p class="lead muted rv d1" style="margin-top:24px;max-width:30ch">Experience, skills, education and selected work, all on one page you can read here or take with you.</p>
+<div class="rv d2" style="margin-top:36px;display:flex;gap:14px;flex-wrap:wrap">
+<button class="btn" type="button" data-cv-open>Read CV here →</button>
+<a class="btn ghost" href="cv.pdf" download="CV - Vo Thi Phuong.pdf">Download PDF ↓</a>
+</div>
+<div class="cv-facts rv d3">
+<div><div class="big">2.5 yrs</div><p class="muted" style="font-size:15px">Live fintech app</p></div>
+<div><div class="big">TOPIK 5</div><p class="muted" style="font-size:15px">Business Korean</p></div>
+<div><div class="big">Award</div><p class="muted" style="font-size:15px">UNCHARTED 2026</p></div>
+</div>
+</div>
+<button class="cv-stack rv d1" type="button" data-cv-open aria-label="Open CV viewer">
+<img src="assets/cv-page2.jpg" alt="CV page 2: Selected work" loading="lazy">
+<img src="assets/cv-page1.jpg" alt="CV page 1: Experience, skills and education" loading="lazy">
+<span class="tag">Click to read ↗</span>
+</button>
+</div>
+</div>
+</section>
+
 <!-- CONTACT -->
 <section class="dark" id="contact">
 <div class="wrap">
@@ -455,11 +512,28 @@ footer{padding:40px 0;background:var(--ink);color:var(--muted-dk);font-size:14px
 <div><p class="micro dim">LinkedIn</p><a class="lead" href="https://linkedin.com/in/phuong-vo-602670255" target="_blank" rel="noopener" style="text-decoration:none">in/phuong-vo-602670255</a></div>
 <div><p class="micro dim">GitHub</p><a class="lead" href="https://github.com/VOTHIPHUONG" target="_blank" rel="noopener" style="text-decoration:none">VOTHIPHUONG</a></div>
 </div>
-<div class="rv d2" style="margin-top:48px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="mailto:vothiphuongnvx@gmail.com">Say hello →</a><a class="btn ghost" href="cv.html" target="_blank" rel="noopener">View CV ↗</a><a class="btn ghost" href="cv.pdf" download="CV - Vo Thi Phuong.pdf">Download CV ↓</a></div>
+<div class="rv d2" style="margin-top:48px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="mailto:vothiphuongnvx@gmail.com">Say hello →</a><button class="btn ghost" type="button" data-cv-open>Read CV</button><a class="btn ghost" href="cv.pdf" download="CV - Vo Thi Phuong.pdf">Download CV ↓</a></div>
 </div>
 </section>
 
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>© 2026 Vo Thi Phuong · Seoul, Korea</span><span>₩ → ₫</span></div></footer>
+
+<div class="cvv" id="cvv" role="dialog" aria-modal="true" aria-label="CV viewer">
+<div class="cvv-bar">
+<span style="font-family:'Space Grotesk';font-weight:700;font-size:18px">CV · Vo Thi Phuong</span>
+<div class="acts">
+<a class="btn ghost hide-sm" href="cv.html" target="_blank" rel="noopener">Open in new tab ↗</a>
+<a class="btn" href="cv.pdf" download="CV - Vo Thi Phuong.pdf">Download PDF ↓</a>
+<button class="cvv-x" type="button" data-cv-close aria-label="Close">×</button>
+</div>
+</div>
+<div class="cvv-body" data-cv-close-bg>
+<p class="pg">Page 1 / 2</p>
+<img src="assets/cv-page1.jpg" alt="CV page 1: Experience, skills and education" width="1240" height="1754">
+<p class="pg">Page 2 / 2</p>
+<img src="assets/cv-page2.jpg" alt="CV page 2: Selected work" width="1240" height="1754">
+</div>
+</div>
 
 <script>
 (function(){
@@ -469,6 +543,17 @@ footer{padding:40px 0;background:var(--ink);color:var(--muted-dk);font-size:14px
   els.forEach(function(e){io.observe(e)});
   function fit(){var w=window.innerWidth<900;['rgrid','igrid','mgrid'].forEach(function(id){var g=document.getElementById(id);if(!g)return;if(!g.dataset.cols)g.dataset.cols=g.style.gridTemplateColumns;g.style.gridTemplateColumns=w?'1fr':g.dataset.cols;});}
   window.addEventListener('resize',fit);fit();
+})();
+(function(){
+  var v=document.getElementById('cvv'),last;
+  function open(e){last=e&&e.currentTarget;v.classList.add('open');document.body.classList.add('lock');v.querySelector('.cvv-body').scrollTop=0;v.querySelector('.cvv-x').focus();if(location.hash!=='#read-cv')history.pushState(null,'','#read-cv');}
+  function close(back){if(!v.classList.contains('open'))return;v.classList.remove('open');document.body.classList.remove('lock');if(back!==false&&location.hash==='#read-cv')history.back();if(last)last.focus();}
+  document.querySelectorAll('[data-cv-open]').forEach(function(b){b.addEventListener('click',open)});
+  v.querySelector('[data-cv-close]').addEventListener('click',function(){close()});
+  v.querySelector('[data-cv-close-bg]').addEventListener('click',function(e){if(e.target===e.currentTarget)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  window.addEventListener('popstate',function(){if(location.hash!=='#read-cv')close(false)});
+  if(location.hash==='#read-cv')open();
 })();
 </script>
 </body>
