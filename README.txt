@@ -3,7 +3,8 @@ Vo Thi Phuong – Portfolio website
 Files:
   index.html   – the whole website
   assets/      – images
-  cv.pdf       – ADD YOUR CV PDF HERE (the "Download CV" buttons link to it)
+  cv.html      – CV page (the "View CV" buttons open it)
+  cv.pdf       – CV PDF (the "Download CV" buttons download it)
 
 Publish free on GitHub Pages:
   1. Sign in to github.com (account: VOTHIPHUONG).
