@@ -211,6 +211,8 @@ th { position: sticky; top: 0; background: #b3141b; color: #fff; }
   </div>
 </section>
 
+<div id="saving" class="screen hidden" role="status" style="z-index:30"><div class="card" style="width:auto;text-align:center;font-weight:800;font-size:20px;color:#b3141b">Đang lưu kết quả…</div></div>
+
 <!-- ===== Màn hình kết quả ===== -->
 <section id="screenResult" class="screen hidden">
   <div class="card card-result">
@@ -232,6 +234,7 @@ th { position: sticky; top: 0; background: #b3141b; color: #fff; }
         <div class="pf-code"><span>Mã lượt chơi</span><b id="pfCode"></b></div>
       </div>
       <a class="btn-fanpage hidden" id="rwFanpage" target="_blank" rel="noopener">💬 NHẮN TIN FANPAGE</a>
+      <button type="button" class="btn-fanpage hidden" id="rwResend" style="border:0">🔄 GỬI LẠI KẾT QUẢ</button>
     </div>
     <p class="plays" id="resPlays"></p>
     <div class="res-actions">
@@ -265,8 +268,9 @@ th { position: sticky; top: 0; background: #b3141b; color: #fff; }
    Mọi thông số có thể chỉnh ở file này, không cần sửa code game.
    ========================================================= */
 window.JRF_CONFIG = {
-  // Bản demo: dữ liệu chỉ lưu trên trình duyệt (LocalStorage).
-  demoMode: true,
+  // Link web app của Google Sheet (https://script.google.com/macros/s/.../exec).
+  // Để trống = bản demo, dữ liệu chỉ lưu trên trình duyệt (LocalStorage).
+  sheetApiUrl: 'https://script.google.com/macros/s/AKfycbzPsBZOfbhHjk8mXB0JZCft4tJTLPKhSKf3HlrTQzdC0w89w9LaFVOtXKr_-FjYqpNL/exec',
 
   game: {
     durationSec: 60,          // thời gian mỗi lượt
@@ -336,8 +340,48 @@ window.JRF_CONFIG = {
   }
   const norm = id => String(id || '').trim().toUpperCase();
 
+  /* Kết nối Google Sheet: mã lượt chơi, số lượt và kết quả đều do Sheet quyết định */
+  const API = window.JRF_CONFIG.sheetApiUrl;
+  async function post(body) {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 25000);
+    try {
+      // text/plain để trình duyệt không gửi preflight (Apps Script không hỗ trợ)
+      const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctl.signal });
+      return await res.json();
+    } finally { clearTimeout(t); }
+  }
+  async function postRetry(body, times) {
+    for (let i = 0; ; i++) {
+      try {
+        const out = await post(body);
+        if (out.ok || out.code !== 'BUSY' || i >= times - 1) return out;
+      } catch (e) { if (i >= times - 1) return { ok: false, code: 'NETWORK', message: 'Không kết nối được, vui lòng kiểm tra mạng và thử lại.' }; }
+      await new Promise(r => setTimeout(r, 1500 * (i + 1)));
+    }
+  }
+  const PENDING = 'jrf_gold_miner_pending_v1';
+  window.JRFRemote = {
+    enabled: !!API,
+    start(name, customerId) { return postRetry({ action: 'start', name, customerId }, 1); },
+    /** Gửi kết quả; giữ lại trên máy cho tới khi Sheet xác nhận */
+    async finish(playCode, score, items) {
+      const body = { action: 'finish', playCode, score, items };
+      try { localStorage.setItem(PENDING, JSON.stringify(body)); } catch (e) { }
+      const out = await postRetry(body, 3);
+      if (out.ok || out.code === 'NOT_FOUND') this.clearPending(playCode);
+      return out;
+    },
+    clearPending(code) {
+      try { if ((JSON.parse(localStorage.getItem(PENDING) || '{}')).playCode === code) localStorage.removeItem(PENDING); } catch (e) { }
+    },
+    /** Khách đóng trang trước khi gửi xong: gửi lại ở lần mở sau */
+    async resend() {
+      try { const b = JSON.parse(localStorage.getItem(PENDING) || 'null'); if (b) await this.finish(b.playCode, b.score, b.items); } catch (e) { }
+    }
+  };
+
   window.JRFStore = {
-    mode: 'local', // 'api' khi đã có backend
+    mode: 'local',
 
     /** Số lượt đã chơi của một Customer ID */
     async countPlays(customerId) {
@@ -781,10 +825,10 @@ window.JRF_CONFIG = {
    Đăng ký → Đếm ngược → Chơi → Kết quả / phần thưởng → Chơi lại
    ========================================================= */
 (function () {
-  const CFG = window.JRF_CONFIG, Game = window.JRFGame, Sound = window.JRFSound, Store = window.JRFStore;
+  const CFG = window.JRF_CONFIG, Game = window.JRFGame, Sound = window.JRFSound, Store = window.JRFStore, Remote = window.JRFRemote;
   const $ = id => document.getElementById(id);
   const fmt = n => Number(n).toLocaleString('vi-VN');
-  let player = null, playing = false;
+  let player = null, playing = false, busy = false, round = null, remoteLeft = null;
 
   // ảnh trong HTML (cho phép bản 1-file thay bằng data URI)
   document.querySelectorAll('img[data-asset]').forEach(im => im.src = JRFAsset(im.dataset.asset));
@@ -798,7 +842,8 @@ window.JRF_CONFIG = {
   /* ---------- Màn hình đăng ký ---------- */
   $('tgtText').textContent = fmt(CFG.game.target);
   $('durText').textContent = CFG.game.durationSec;
-  $('demoNote').classList.toggle('hidden', !CFG.demoMode);
+  $('demoNote').classList.toggle('hidden', Remote.enabled);
+  $('openAdmin').classList.toggle('hidden', Remote.enabled); // dữ liệu chính thức xem trong Google Sheet
   $('legend').innerHTML = Object.values(CFG.items).map(it => {
     const p = Array.isArray(it.points) ? `${it.points[0]}–${it.points[1]}` : fmt(it.points);
     return `<div><img src="${JRFAsset(it.images[0])}" alt=""><span>${it.name}<b>${p}</b></span></div>`;
@@ -818,12 +863,16 @@ window.JRF_CONFIG = {
     if (!nameRe.test(name)) err = 'Vui lòng nhập họ và tên (2–50 chữ cái).';
     else if (!idRe.test(id)) err = 'Customer ID chưa hợp lệ: ' + CFG.game.customerIdHint + '.';
     else if (!$('fAgree').checked) err = 'Vui lòng đồng ý với chính sách sử dụng thông tin để tham gia.';
-    if (!err && CFG.game.maxPlaysPerCustomer > 0) {
+    if (!err && !Remote.enabled && CFG.game.maxPlaysPerCustomer > 0) {
       const used = await Store.countPlays(id);
       if (used >= CFG.game.maxPlaysPerCustomer) err = `Customer ID ${id} đã dùng hết ${CFG.game.maxPlaysPerCustomer} lượt chơi.`;
     }
     $('formErr').textContent = err;
-    if (err) return;
+    if (err || busy) return;
+    if (Remote.enabled) {
+      const out = await startRound(name, id);
+      if (!out.ok) { $('formErr').textContent = out.message; return; }
+    }
     player = { name, customerId: id };
     begin();
   }
@@ -832,7 +881,21 @@ window.JRF_CONFIG = {
   $('regForm').addEventListener('submit', submitForm);
   ['fName', 'fId'].forEach(i => $(i).addEventListener('keydown', e => { if (e.key === 'Enter') submitForm(e); }));
 
+  /* Xin mã lượt chơi từ Google Sheet trước khi vào game */
+  async function startRound(name, id) {
+    busy = true;
+    const btn = $('btnStart'), label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'ĐANG KẾT NỐI…';
+    $('resReplay').disabled = true;
+    const out = await Remote.start(name, id);
+    btn.disabled = false; btn.textContent = label; $('resReplay').disabled = false;
+    busy = false;
+    if (out.ok) round = out.playCode;
+    return out;
+  }
+
   async function playsLeft() {
+    if (Remote.enabled) return remoteLeft == null ? Infinity : remoteLeft;
     if (!player || !(CFG.game.maxPlaysPerCustomer > 0)) return Infinity;
     return CFG.game.maxPlaysPerCustomer - await Store.countPlays(player.customerId);
   }
@@ -892,6 +955,7 @@ window.JRF_CONFIG = {
     setControls(false);
     const win = res.score >= CFG.game.target;
     const reward = pickReward(res.score);
+    if (Remote.enabled) return sendResult(res, win, reward, round);
     let claimedBefore = false;
     if (reward.claim && CFG.oneGiftPerCustomer) {
       claimedBefore = (await Store.listAll()).some(r => r.customerId === player.customerId && r.giftEarned);
@@ -904,6 +968,26 @@ window.JRF_CONFIG = {
     };
     await Store.savePlay(rec);
     renderResult(res, win, reward, rec, claimedBefore);
+  }
+
+  /* Bản chính thức: chỉ hiện quà và mã sau khi Google Sheet đã ghi nhận */
+  async function sendResult(res, win, reward, code) {
+    $('saving').classList.remove('hidden');
+    $('resReplay').disabled = $('resSwitch').disabled = $('mReplay').disabled = $('btnReplay').disabled = true;
+    const out = await Remote.finish(code, res.score, res.byType);
+    $('saving').classList.add('hidden');
+    $('resReplay').disabled = $('resSwitch').disabled = $('mReplay').disabled = $('btnReplay').disabled = false;
+    if (out.ok) remoteLeft = out.playsLeft;
+    const rec = { playCode: code, playedAt: out.playedAt || new Date().toISOString() };
+    await renderResult(res, win, reward, rec, out.result === 'again');
+    $('rwResend').classList.toggle('hidden', out.ok);
+    if (!out.ok) {
+      $('rwTitle').textContent = 'Chưa gửi được kết quả';
+      $('rwDesc').textContent = out.code === 'NOT_FOUND' ? out.message : 'Kết quả chưa được JRF ghi nhận. Vui lòng kiểm tra mạng rồi bấm gửi lại, đừng đóng trang nhé.';
+      ['rwClaim', 'rwProof', 'rwFanpage'].forEach(i => $(i).classList.add('hidden'));
+      $('rwResend').classList.toggle('hidden', out.code === 'NOT_FOUND');
+      $('rwResend').onclick = () => sendResult(res, win, reward, code);
+    }
   }
 
   async function renderResult(res, win, reward, rec, claimedBefore) {
@@ -945,16 +1029,21 @@ window.JRF_CONFIG = {
   }
 
   async function replay() {
-    if (playing) return;
+    if (playing || busy) return;
     if (!player) { show('screenStart'); return; }
     if (await playsLeft() <= 0) { toast('Customer ID này đã hết lượt chơi'); show('screenResult'); return; }
+    if (Remote.enabled) {
+      toast('Đang kết nối…');
+      const out = await startRound(player.name, player.customerId);
+      if (!out.ok) { toast(out.message); return; }
+    }
     begin();
   }
   $('resReplay').addEventListener('click', replay);
   $('btnReplay').addEventListener('click', replay);
   $('mReplay').addEventListener('click', replay);
   $('resSwitch').addEventListener('click', () => {
-    player = null; $('regForm').reset(); $('formErr').textContent = ''; Game.layout(); Game.timeLeft = CFG.game.durationSec; Game.score = 0; Game.collected = 0; Game.render(); show('screenStart');
+    player = null; remoteLeft = null; $('regForm').reset(); $('formErr').textContent = ''; Game.layout(); Game.timeLeft = CFG.game.durationSec; Game.score = 0; Game.collected = 0; Game.render(); show('screenStart');
   });
 
   /* ---------- Quản lý (nhân viên) ---------- */
@@ -966,7 +1055,8 @@ window.JRF_CONFIG = {
     show('screenAdmin');
   }
   $('openAdmin').addEventListener('click', openAdmin);
-  if (location.hash === '#admin') openAdmin();
+  if (location.hash === '#admin' && !Remote.enabled) openAdmin();
+  if (Remote.enabled) Remote.resend();
   $('btnCloseAdmin').addEventListener('click', () => show(player ? 'screenResult' : 'screenStart'));
   $('btnCsv').addEventListener('click', async () => {
     const csv = await Store.exportCSV();
