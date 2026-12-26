@@ -1,0 +1,17 @@
+{
+ "name": "Điểm danh Muse",
+ "short_name": "Muse",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffd84a",
+ "theme_color": "#ffd84a",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

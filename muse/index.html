@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Điểm danh Muse</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#ffd84a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f3f5f6);--mute:light-dark(#535d66,#a9b3bb);--line:light-dark(#ccd2d7,#3b444c);--slab:#ffd84a;--field:light-dark(#fff,#1a2026);--warn:light-dark(#a32a16,#ffab9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:32px;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #2b6fff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--slab);color:#101418}
+.in{max-width:1320px;margin:auto;padding:26px 16px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
+#sum{font-size:20px;font-weight:700;margin:0}#next{margin:0}
+main{max-width:1320px;margin:auto;padding:18px 16px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+#msg{color:var(--mute);margin:0 0 0 auto}.bad{color:var(--warn)!important;font-weight:700}
+#login{max-width:420px;margin:auto;padding:40px 16px;display:grid;gap:16px}
+#login h2{font-size:24px;line-height:1.2;margin:0}#login p{margin:0;color:var(--mute)}
+#login label>span{display:block;margin-bottom:4px}
+#login input:not([type=file]){width:100%;height:48px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+</style>
+<header><div class="in"><h1>Điểm danh Muse</h1><div><p id="sum">Đang khóa</p><p id="next"></p></div></div></header>
+<form id="login" hidden>
+<h2 id="lt"></h2>
+<p id="lhelp"></p>
+<input name="username" autocomplete="username" value="diem-danh-muse" hidden>
+<label><span>Mật khẩu</span><input id="p1" type="password" required></label>
+<label id="l2"><span>Nhập lại mật khẩu</span><input id="p2" type="password" autocomplete="new-password"></label>
+<button class="main" id="go"></button>
+<p id="err" class="bad" role="alert"></p>
+<button type="button" id="restore">Mở từ bản dự phòng của máy khác</button>
+<input type="file" id="rfile" accept=".json,application/json" hidden>
+<button type="button" id="wipe" hidden>Quên mật khẩu</button>
+</form>
+<main id="board" hidden>
+<div class="bar"><button class="main" id="add">Thêm tài khoản</button><button id="exp">Lưu bản dự phòng</button><button id="imp">Mở bản dự phòng</button><input type="file" id="file" accept=".json,application/json" hidden><button id="out">Khóa</button><p id="msg" role="status"></p></div>
+<style>
+.row{display:grid;grid-template-columns:.8fr 1.5fr 1.5fr 112px 150px 150px 172px 80px;gap:10px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}
+.row label>span,.row .cap{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.row input:not([type=checkbox]){width:100%;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+.row .now{display:flex;gap:9px;align-items:center;height:44px;font-weight:700;cursor:pointer;white-space:nowrap}
+.now input{width:24px;height:24px;flex:none;accent-color:#2b6fff}
+.st{height:44px;display:flex;align-items:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st.ok{background:var(--slab);color:#101418;border-radius:8px;padding:0 12px;justify-self:start}
+.del{padding:0 8px;width:100%}.del.sure{border-color:var(--warn);color:var(--warn);font-weight:700}
+@media(max-width:1160px){.row{grid-template-columns:1fr 1fr;padding:18px 0}.f-email,.f-pass{grid-column:span 2}.f-name{order:-2}.f-st{order:-1;justify-self:end}.f-now,.f-del{align-self:end}.f-del{order:2;grid-column:2;justify-self:end;width:84px}.f-now{grid-column:span 2}}
+.pw{display:flex;gap:6px}.pw button{padding:0 9px;font-size:14px;flex:none}.hide{-webkit-text-security:disc}
+.note{color:var(--mute);max-width:70ch}
+</style>
+<div id="rows"></div>
+<p id="empty" class="note" hidden>Chưa có tài khoản nào. Bấm "Thêm tài khoản" hoặc "Mở bản dự phòng" từ bảng cũ.</p>
+<p class="note">Hết lượt hôm nay thì tích "Bây giờ". Hết từ hôm trước thì chọn ngày ở "Dùng gần nhất". Nếu Muse ghi ngày khác, sửa ở "Ngày mở lại". Dữ liệu chỉ nằm trong trình duyệt này và đã mã hóa bằng mật khẩu của bạn. Nhớ bấm "Lưu bản dự phòng".</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
