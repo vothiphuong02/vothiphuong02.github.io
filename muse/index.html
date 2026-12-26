@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; form-action 'none'; base-uri 'none'">
 <title>Điểm danh Muse</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -41,16 +41,11 @@ main{max-width:1320px;margin:auto;padding:18px 16px 40px}
 </style>
 <header><div class="in"><h1>Điểm danh Muse</h1><div><p id="sum">Đang khóa</p><p id="next"></p></div></div></header>
 <form id="login" hidden>
-<h2 id="lt"></h2>
-<p id="lhelp"></p>
-<input name="username" autocomplete="username" value="diem-danh-muse" hidden>
-<label><span>Mật khẩu</span><input id="p1" type="password" required></label>
-<label id="l2"><span>Nhập lại mật khẩu</span><input id="p2" type="password" autocomplete="new-password"></label>
-<button class="main" id="go"></button>
+<h2>Đăng nhập để mở bảng</h2>
+<label><span>Email</span><input id="mail" name="email" type="email" autocomplete="username" required></label>
+<label><span>Mật khẩu</span><input id="p1" name="password" type="password" autocomplete="current-password" required></label>
+<button class="main" id="go">Mở bảng</button>
 <p id="err" class="bad" role="alert"></p>
-<button type="button" id="restore">Mở từ bản dự phòng của máy khác</button>
-<input type="file" id="rfile" accept=".json,application/json" hidden>
-<button type="button" id="wipe" hidden>Quên mật khẩu</button>
 </form>
 <main id="board" hidden>
 <div class="bar"><button class="main" id="add">Thêm tài khoản</button><button id="exp">Lưu bản dự phòng</button><button id="imp">Mở bản dự phòng</button><input type="file" id="file" accept=".json,application/json" hidden><button id="out">Khóa</button><p id="msg" role="status"></p></div>
@@ -65,12 +60,14 @@ main{max-width:1320px;margin:auto;padding:18px 16px 40px}
 .del{padding:0 8px;width:100%}.del.sure{border-color:var(--warn);color:var(--warn);font-weight:700}
 @media(max-width:1160px){.row{grid-template-columns:1fr 1fr;padding:18px 0}.f-email,.f-pass{grid-column:span 2}.f-name{order:-2}.f-st{order:-1;justify-self:end}.f-now,.f-del{align-self:end}.f-del{order:2;grid-column:2;justify-self:end;width:84px}.f-now{grid-column:span 2}}
 .pw{display:flex;gap:6px}.pw button{padding:0 9px;font-size:14px;flex:none}.hide{-webkit-text-security:disc}
+#old{border:2px solid var(--slab);border-radius:8px;padding:14px;margin:12px 0}#old p{margin:0 0 10px}#old input{height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
 .note{color:var(--mute);max-width:70ch}
 </style>
+<form id="old" hidden><p id="oldt"></p><div class="bar"><input id="oldp" type="password" autocomplete="off" aria-label="Mật khẩu cũ" placeholder="Mật khẩu cũ"><button class="main">Lấy dữ liệu</button><button type="button" id="oldx">Để sau</button></div></form>
 <div id="rows"></div>
 <p id="empty" class="note" hidden>Chưa có tài khoản nào. Bấm "Thêm tài khoản" hoặc "Mở bản dự phòng" từ bảng cũ.</p>
-<p class="note">Hết lượt hôm nay thì tích "Bây giờ". Hết từ hôm trước thì chọn ngày ở "Dùng gần nhất". Nếu Muse ghi ngày khác, sửa ở "Ngày mở lại". Dữ liệu chỉ nằm trong trình duyệt này và đã mã hóa bằng mật khẩu của bạn. Nhớ bấm "Lưu bản dự phòng".</p>
+<p class="note">Hết lượt hôm nay thì tích "Bây giờ". Hết từ hôm trước thì chọn ngày ở "Dùng gần nhất". Nếu Muse ghi ngày khác, sửa ở "Ngày mở lại". Bảng tự đồng bộ giữa các máy và đã mã hóa bằng mật khẩu của bạn.</p>
 </main>
-<script src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
