@@ -62,11 +62,22 @@ async function remote(b){
 }
 
 // Bảng
-const clean=x=>({id:str(x.id)||crypto.randomUUID(),name:str(x.name),email:str(x.email).trim(),pass:str(x.pass),used:num(x.used)||(num(x.reset)?num(num(x.reset)-WEEK):0),reset:num(x.reset),hard:x.hard===true,made:Math.min(99,Math.floor(num(x.made))),since:num(x.since),at:num(x.at)});
+const clean=x=>({id:str(x.id)||crypto.randomUUID(),name:str(x.name),email:str(x.email).trim(),pass:str(x.pass),used:num(x.used)||(num(x.reset)?num(num(x.reset)-WEEK):0),reset:num(x.reset),hard:x.hard===true,busy:x.busy===true,made:Math.min(99,Math.floor(num(x.made))),since:num(x.since),at:num(x.at)});
 const touch=(r,wait)=>{r.at=Date.now();save(wait)};
 // Số video của đợt này. Tự về 0 khi tới ngày mở lại, hoặc 7 ngày sau video đầu tiên của đợt.
 const made=(d,now=Date.now())=>d.made&&now<d.since+WEEK&&!(d.reset&&d.reset<=now&&d.since<d.reset)?d.made:0;
 const setMade=(d,n)=>{if(!made(d))d.since=Date.now();d.made=Math.max(0,Math.min(99,n));touch(d)};
+// Thứ tự: đang dùng, dùng được, đang chờ (mở lại sớm nhất trước), khó tạo
+const rank=(d,now)=>d.busy?0:d.hard?3:d.reset>now||made(d,now)>=MAX?2:1;
+const opens=(d,now)=>d.reset>now?d.reset:d.since+WEEK;
+function place(){
+  // Đang gõ hoặc đang bấm +/− thì chưa dời dòng, để khỏi bấm nhầm sang tài khoản khác
+  const f=document.activeElement;if(f&&f.closest('#rows')&&(f.closest('.cnt')||f.matches('input:not([type=checkbox])')))return;
+  const now=Date.now(),box=$('rows');
+  data.map((d,i)=>({d,i,g:rank(d,now)})).sort((x,y)=>x.g-y.g||(x.g===2?opens(x.d,now)-opens(y.d,now):0)||x.i-y.i)
+    .forEach(({d},i)=>{const e=views.get(d.id)?.el;if(e&&box.children[i]!==e)box.insertBefore(e,box.children[i]||null)});
+}
+$('rows').addEventListener('focusout',()=>setTimeout(place));
 const views=new Map();
 function view(r){
   const v={r},field=(k,label,type='text')=>{const i=el('input',{type,value:r[k],autocomplete:'off',spellcheck:false,oninput(){v.r[k]=i.value;touch(v.r)}});i.setAttribute('aria-label',label);v[k]=i;return i};
@@ -74,23 +85,23 @@ function view(r){
   const p=field('pass','Mật khẩu Muse');p.className='hide';
   const show=el('button',{type:'button',textContent:'Hiện',onclick(){show.textContent=p.classList.toggle('hide')?'Hiện':'Ẩn'}});
   const copy=el('button',{type:'button',textContent:'Chép',async onclick(){try{await navigator.clipboard.writeText(v.r.pass);copy.textContent='Xong';setTimeout(()=>copy.textContent='Chép',1200)}catch(e){say('Trình duyệt không cho chép. Bấm Hiện rồi chép tay.',true)}}});
-  v.box=el('input',{type:'checkbox',onchange(){const x=v.r;if(v.box.checked){v.prev=[x.used,x.reset];x.used=Date.now();x.reset=x.used+WEEK}else{[x.used,x.reset]=v.prev||[0,0];v.prev=null}touch(x)}});
+  v.box=el('input',{type:'checkbox',onchange(){const x=v.r;if(v.box.checked){v.prev=[x.used,x.reset,x.busy];x.used=Date.now();x.reset=x.used+WEEK;x.busy=false}else{[x.used,x.reset,x.busy]=v.prev||[0,0,x.busy];v.prev=null}touch(x)}});
   v.used=el('input',{type:'datetime-local',onchange(){const now=Date.now(),s=v.used.value;const t=s?new Date(s).getTime():0;if(t>now||t<0)return;v.prev=null;v.r.used=t;v.r.reset=t?t+WEEK:0;touch(v.r)},onblur(){if(v.used.value>stamp(Date.now()))say('Giờ dùng gần nhất không thể ở tương lai.',true);setTimeout(tick)}});
   v.reset=el('input',{type:'datetime-local',onchange(){const t=v.reset.value?new Date(v.reset.value).getTime():0;if(t>=0){v.r.reset=t;touch(v.r)}},onblur(){setTimeout(tick)}});
   v.used.setAttribute('aria-label','Dùng gần nhất');v.reset.setAttribute('aria-label','Ngày mở lại');v.st=el('div',{});
   v.made=el('input',{type:'text',inputMode:'numeric',autocomplete:'off',onfocus(){v.made.select()},oninput(){const n=parseInt(v.made.value,10);if(n>=0)setMade(v.r,n)},onblur(){setTimeout(tick)}});v.made.setAttribute('aria-label','Số video đã tạo đợt này');
   const step=(t,n,l)=>{const b=el('button',{type:'button',textContent:t,onclick(){setMade(v.r,made(v.r)+n)}});b.setAttribute('aria-label',l);return b};
-  v.hard=el('input',{type:'checkbox',title:'Cần xác thực, khó tạo video',onchange(){v.r.hard=v.hard.checked;draw();touch(v.r)}});v.hard.setAttribute('aria-label','Cần xác thực, khó tạo video');
+  v.busy=el('button',{type:'button',textContent:'Đang dùng',onclick(){v.r.busy=!v.r.busy;touch(v.r)}});
+  v.hard=el('input',{type:'checkbox',title:'Cần xác thực, khó tạo video',onchange(){v.r.hard=v.hard.checked;touch(v.r)}});v.hard.setAttribute('aria-label','Cần xác thực, khó tạo video');
   const del=el('button',{type:'button',className:'del',textContent:'Xóa',onclick(){if(del.classList.toggle('sure')){del.textContent='Xóa hẳn';setTimeout(()=>{del.classList.remove('sure');del.textContent='Xóa'},4000)}else{gone[v.r.id]=Date.now();data=data.filter(x=>x!==v.r);draw();save()}}});
-  v.el=el('div',{className:'row'},wrap('f-name','Tên',field('name','Tên')),wrap('f-email','Email',field('email','Email','email')),wrap('f-pass','Mật khẩu',el('div',{className:'pw'},p,show,copy)),
+  v.el=el('div',{className:'row'},wrap('f-busy','Đánh dấu',v.busy),wrap('f-name','Tên',field('name','Tên')),wrap('f-email','Email',field('email','Email','email')),wrap('f-pass','Mật khẩu',el('div',{className:'pw'},p,show,copy)),
     wrap('f-made','Đã tạo /'+MAX,el('div',{className:'cnt'},step('−',-1,'Bớt 1 video'),v.made,step('+',1,'Thêm 1 video'))),wrap('f-now','Hết lượt',el('label',{className:'now'},v.box,'Bây giờ')),wrap('f-used','Dùng gần nhất',v.used),wrap('f-reset','Ngày mở lại',v.reset),wrap('f-st','Còn lại',v.st),el('div',{className:'f-del'},del),el('label',{className:'f-hard',title:'Cần xác thực, khó tạo video'},el('span',{textContent:'Khó tạo'}),v.hard));
   return v;
 }
 function draw(){
   const ids=new Set(data.map(r=>r.id));
   for(const [id,v] of views)if(!ids.has(id)){v.el.remove();views.delete(id)}
-  // Tài khoản đánh dấu "Khó tạo" nằm cuối danh sách, còn lại giữ nguyên thứ tự
-  [...data.filter(r=>!r.hard),...data.filter(r=>r.hard)].forEach((r,i)=>{let v=views.get(r.id);if(v)v.r=r;else views.set(r.id,v=view(r));if($('rows').children[i]!==v.el)$('rows').insertBefore(v.el,$('rows').children[i]||null)});
+  data.forEach(r=>{let v=views.get(r.id);if(v)v.r=r;else{views.set(r.id,v=view(r));$('rows').append(v.el)}});
   tick();
 }
 const put=(i,v)=>{if(i!==document.activeElement&&i.value!==v)i.value=v};
@@ -99,9 +110,9 @@ function tick(){
   for(const v of views.values()){
     const d=v.r,w=d.reset>now;if(w)wait.push(d);
     for(const k of ['name','email','pass'])put(v[k],d[k]);put(v.used,d.used?stamp(d.used):'');put(v.reset,w?stamp(d.reset):'');
-    v.box.checked=w&&day(d.used)===day(now);const n=made(d,now);put(v.made,String(n));v.hard.checked=d.hard;v.el.classList.toggle('part',!w&&!d.hard&&n>0&&n<MAX);v.el.classList.toggle('full',!w&&!d.hard&&n>=MAX);v.el.classList.toggle('hard',d.hard);const s=w?left(d.reset-now):d.hard?'Cần xác thực':n>=MAX?'Đủ '+MAX+' video':n?'Còn '+(MAX-n)+' video':'Dùng được';if(v.st.textContent!==s)v.st.textContent=s;v.st.className='st'+(w?'':' ok');
+    v.box.checked=w&&day(d.used)===day(now);const n=made(d,now);put(v.made,String(n));v.hard.checked=d.hard;v.el.classList.toggle('part',!w&&!d.hard&&n>0&&n<MAX);v.el.classList.toggle('full',!w&&!d.hard&&n>=MAX);v.busy.setAttribute('aria-pressed',d.busy);v.el.classList.toggle('busy',d.busy);v.el.classList.toggle('free',rank(d,now)===1);v.el.classList.toggle('hard',d.hard&&!d.busy);const s=w?left(d.reset-now):d.hard?'Cần xác thực':n>=MAX?'Đủ '+MAX+' video':n?'Còn '+(MAX-n)+' video':'Dùng được';if(v.st.textContent!==s)v.st.textContent=s;v.st.className='st'+(w?'':' ok');
   }
-  $('empty').hidden=data.length>0;const ok=data.filter(d=>!d.hard&&d.reset<=now&&made(d,now)<MAX).length,hard=data.filter(d=>d.hard).length;$('sum').textContent='Dùng được '+ok+'/'+data.length+' tài khoản'+(hard?', '+hard+' cần xác thực':'');
+  place();$('empty').hidden=data.length>0;const ok=data.filter(d=>!d.hard&&d.reset<=now&&made(d,now)<MAX).length,hard=data.filter(d=>d.hard).length;$('sum').textContent='Dùng được '+ok+'/'+data.length+' tài khoản'+(hard?', '+hard+' cần xác thực':'');
   const n=wait.sort((a,b)=>a.reset-b.reset)[0];$('next').textContent=n?'Mở lại sớm nhất: '+(n.name||n.email||'chưa đặt tên')+', còn '+left(n.reset-now):'';
 }
 $('add').onclick=()=>{const r=clean({name:'Muse '+(data.length+1),at:Date.now()});data.push(r);draw();save();views.get(r.id).email.focus()};

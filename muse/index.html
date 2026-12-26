@@ -29,9 +29,9 @@ button:disabled{opacity:.45;cursor:default}
 <body>
 <style>
 header{background:var(--slab);color:#101418}
-.in{max-width:1600px;margin:auto;padding:26px 16px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
+.in{max-width:1800px;margin:auto;padding:26px 16px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
 #sum{font-size:20px;font-weight:700;margin:0}#next{margin:0}
-main{max-width:1600px;margin:auto;padding:18px 16px 40px}
+main{max-width:1800px;margin:auto;padding:18px 16px 40px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 #msg{color:var(--mute);margin:0 0 0 auto}.bad{color:var(--warn)!important;font-weight:700}
 #login{max-width:420px;margin:auto;padding:40px 16px;display:grid;gap:16px}
@@ -50,19 +50,21 @@ main{max-width:1600px;margin:auto;padding:18px 16px 40px}
 <main id="board" hidden>
 <div class="bar"><button class="main" id="add">Thêm tài khoản</button><button id="exp">Lưu bản dự phòng</button><button id="imp">Mở bản dự phòng</button><input type="file" id="file" accept=".json,application/json" hidden><button id="out">Khóa</button><p id="msg" role="status"></p></div>
 <style>
-.row{display:grid;grid-template-columns:minmax(70px,.6fr) minmax(160px,1.5fr) minmax(196px,1fr) 124px 106px 222px 222px 158px 60px 52px;gap:8px;align-items:end;margin:0 -10px;padding:14px 10px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:88px 84px minmax(160px,1fr) 196px 124px 106px 222px 222px 168px 60px 52px;gap:8px;align-items:end;margin:0 -10px;padding:14px 10px;border-bottom:1px solid var(--line)}
 .row label>span,.row .cap{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .row input:not([type=checkbox]){width:100%;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
 .row .now{display:flex;gap:9px;align-items:center;height:44px;font-weight:700;cursor:pointer;white-space:nowrap}
 .f-used input,.f-reset input{font-size:15px}
 .now input{width:24px;height:24px;flex:none;accent-color:#2b6fff}
-.st{height:44px;display:flex;align-items:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{height:44px;font-size:15px;display:flex;align-items:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .st.ok{background:var(--slab);color:#101418;border-radius:8px;padding:0 12px;justify-self:start}
 .del{padding:0 8px;width:100%}.del.sure{border-color:var(--warn);color:var(--warn);font-weight:700}
-@media(max-width:1479px){.row{grid-template-columns:1fr 1.3fr 1.5fr 175px;gap:12px}.f-del{order:1;justify-self:end;width:84px}.f-made{order:3}.f-now,.f-used,.f-reset,.f-st{order:2}.f-hard{order:3;grid-column:2/-1;height:44px;display:flex;gap:10px;align-items:center;flex-direction:row-reverse;justify-content:flex-end}.row .f-hard>span{font-size:16px;color:inherit;margin:0}.f-hard input{margin:0}}
+@media(max-width:1585px){.row{grid-template-columns:1fr 1.3fr 1.5fr 175px;gap:12px}.f-del{order:1;justify-self:end;width:84px}.f-busy{grid-column:1/-1;justify-self:start;order:-3}.f-made{order:3}.f-now,.f-used,.f-reset,.f-st{order:2}.f-hard{order:3;grid-column:2/-1;height:44px;display:flex;gap:10px;align-items:center;flex-direction:row-reverse;justify-content:flex-end}.row .f-hard>span{font-size:16px;color:inherit;margin:0}.f-hard input{margin:0}}
 @media(max-width:760px){.row{grid-template-columns:1fr 1fr}.f-name{order:-2}.f-st{order:-1;justify-self:end}.f-email,.f-pass,.f-used,.f-reset{grid-column:span 2}.f-made{order:3}.f-hard{grid-column:2}.f-del{order:4;grid-column:2}}
 .cnt{display:flex;gap:4px}.cnt button{width:36px;padding:0;font-size:20px;flex:none}.row .cnt input:not([type=checkbox]){width:44px;padding:0;text-align:center;font-weight:700}
 .row.part .st.ok{background:light-dark(#1d6b3a,#8fdcab);color:light-dark(#fff,#0b2a16)}.row.full .st.ok{background:none;color:var(--mute);padding:0}
+.f-busy button{width:88px;padding:0;font-size:14px}.f-busy button[aria-pressed=true]{background:#0d5a2b;border-color:#0d5a2b;color:#fff;font-weight:700}
+.row.free{background:light-dark(#e4f6e9,#15301e)}.row.busy{background:light-dark(#86d9a2,#1d6a3b)}.row.busy label>span,.row.busy .cap{color:var(--ink)}
 .row.hard{background:light-dark(#ffd9d0,#4d2019)}.row.hard .st.ok{background:light-dark(#b3260e,#ffab9a);color:light-dark(#fff,#33100a)}
 .f-hard{cursor:pointer;text-align:center}.f-hard input{width:26px;height:26px;margin:9px 0;accent-color:#c8310f}
 .pw{display:flex;gap:6px}.pw button{padding:0 9px;font-size:14px;flex:none}.hide{-webkit-text-security:disc}
@@ -72,8 +74,8 @@ main{max-width:1600px;margin:auto;padding:18px 16px 40px}
 <form id="old" hidden><p id="oldt"></p><div class="bar"><input id="oldp" type="password" autocomplete="off" aria-label="Mật khẩu cũ" placeholder="Mật khẩu cũ"><button class="main">Lấy dữ liệu</button><button type="button" id="oldx">Để sau</button></div></form>
 <div id="rows"></div>
 <p id="empty" class="note" hidden>Chưa có tài khoản nào. Bấm "Thêm tài khoản" hoặc "Mở bản dự phòng" từ bảng cũ.</p>
-<p class="note">Tạo xong một video thì bấm + ở "Đã tạo", sang đợt mới số này tự về 0. Hết lượt hôm nay thì tích "Bây giờ". Hết từ hôm trước thì chọn ngày giờ ở "Dùng gần nhất". Nếu Muse ghi ngày khác, sửa ở "Ngày mở lại". Tài khoản cần xác thực, khó tạo video thì tích "Khó tạo", dòng đó đổi sang màu đỏ và chuyển xuống cuối. Bảng tự đồng bộ giữa các máy và đã mã hóa bằng mật khẩu của bạn.</p>
+<p class="note">Đang làm tài khoản nào thì bấm "Đang dùng", dòng đó màu xanh và lên trên cùng. Tạo xong một video thì bấm + ở "Đã tạo", sang đợt mới số này tự về 0. Hết lượt hôm nay thì tích "Bây giờ". Hết từ hôm trước thì chọn ngày giờ ở "Dùng gần nhất". Nếu Muse ghi ngày khác, sửa ở "Ngày mở lại". Tài khoản cần xác thực, khó tạo video thì tích "Khó tạo", dòng đó đổi sang màu đỏ và chuyển xuống cuối. Bảng tự đồng bộ giữa các máy và đã mã hóa bằng mật khẩu của bạn.</p>
 </main>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>
