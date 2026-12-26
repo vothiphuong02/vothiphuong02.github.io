@@ -62,7 +62,7 @@ async function remote(b){
 }
 
 // Bảng
-const clean=x=>({id:str(x.id)||crypto.randomUUID(),name:str(x.name),email:str(x.email).trim(),pass:str(x.pass),used:num(x.used)||(num(x.reset)?num(num(x.reset)-WEEK):0),reset:num(x.reset),at:num(x.at)});
+const clean=x=>({id:str(x.id)||crypto.randomUUID(),name:str(x.name),email:str(x.email).trim(),pass:str(x.pass),used:num(x.used)||(num(x.reset)?num(num(x.reset)-WEEK):0),reset:num(x.reset),hard:x.hard===true,at:num(x.at)});
 const touch=(r,wait)=>{r.at=Date.now();save(wait)};
 const views=new Map();
 function view(r){
@@ -75,9 +75,10 @@ function view(r){
   v.used=el('input',{type:'datetime-local',onchange(){const now=Date.now(),s=v.used.value;const t=s?new Date(s).getTime():0;if(t>now||t<0)return;v.prev=null;v.r.used=t;v.r.reset=t?t+WEEK:0;touch(v.r)},onblur(){if(v.used.value>stamp(Date.now()))say('Giờ dùng gần nhất không thể ở tương lai.',true);setTimeout(tick)}});
   v.reset=el('input',{type:'datetime-local',onchange(){const t=v.reset.value?new Date(v.reset.value).getTime():0;if(t>=0){v.r.reset=t;touch(v.r)}},onblur(){setTimeout(tick)}});
   v.used.setAttribute('aria-label','Dùng gần nhất');v.reset.setAttribute('aria-label','Ngày mở lại');v.st=el('div',{});
+  v.hard=el('input',{type:'checkbox',title:'Cần xác thực, khó tạo video',onchange(){v.r.hard=v.hard.checked;touch(v.r)}});v.hard.setAttribute('aria-label','Cần xác thực, khó tạo video');
   const del=el('button',{type:'button',className:'del',textContent:'Xóa',onclick(){if(del.classList.toggle('sure')){del.textContent='Xóa hẳn';setTimeout(()=>{del.classList.remove('sure');del.textContent='Xóa'},4000)}else{gone[v.r.id]=Date.now();data=data.filter(x=>x!==v.r);draw();save()}}});
   v.el=el('div',{className:'row'},wrap('f-name','Tên',field('name','Tên')),wrap('f-email','Email',field('email','Email','email')),wrap('f-pass','Mật khẩu',el('div',{className:'pw'},p,show,copy)),
-    wrap('f-now','Hết lượt',el('label',{className:'now'},v.box,'Bây giờ')),wrap('f-used','Dùng gần nhất',v.used),wrap('f-reset','Ngày mở lại',v.reset),wrap('f-st','Còn lại',v.st),el('div',{className:'f-del'},del));
+    wrap('f-now','Hết lượt',el('label',{className:'now'},v.box,'Bây giờ')),wrap('f-used','Dùng gần nhất',v.used),wrap('f-reset','Ngày mở lại',v.reset),wrap('f-st','Còn lại',v.st),el('div',{className:'f-del'},del),el('label',{className:'f-hard',title:'Cần xác thực, khó tạo video'},el('span',{textContent:'Khó tạo'}),v.hard));
   return v;
 }
 function draw(){
@@ -92,9 +93,9 @@ function tick(){
   for(const v of views.values()){
     const d=v.r,w=d.reset>now;if(w)wait.push(d);
     for(const k of ['name','email','pass'])put(v[k],d[k]);put(v.used,d.used?stamp(d.used):'');put(v.reset,w?stamp(d.reset):'');
-    v.box.checked=w&&day(d.used)===day(now);const s=w?left(d.reset-now):'Dùng được';if(v.st.textContent!==s)v.st.textContent=s;v.st.className='st'+(w?'':' ok');
+    v.box.checked=w&&day(d.used)===day(now);v.hard.checked=d.hard;v.el.classList.toggle('hard',d.hard);const s=w?left(d.reset-now):d.hard?'Cần xác thực':'Dùng được';if(v.st.textContent!==s)v.st.textContent=s;v.st.className='st'+(w?'':' ok');
   }
-  $('empty').hidden=data.length>0;$('sum').textContent='Dùng được '+(data.length-wait.length)+'/'+data.length+' tài khoản';
+  $('empty').hidden=data.length>0;const ok=data.filter(d=>!d.hard&&d.reset<=now).length,hard=data.filter(d=>d.hard).length;$('sum').textContent='Dùng được '+ok+'/'+data.length+' tài khoản'+(hard?', '+hard+' cần xác thực':'');
   const n=wait.sort((a,b)=>a.reset-b.reset)[0];$('next').textContent=n?'Mở lại sớm nhất: '+(n.name||n.email||'chưa đặt tên')+', còn '+left(n.reset-now):'';
 }
 $('add').onclick=()=>{const r=clean({name:'Muse '+(data.length+1),at:Date.now()});data.push(r);draw();save();views.get(r.id).email.focus()};

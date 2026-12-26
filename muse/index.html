@@ -50,7 +50,7 @@ main{max-width:1600px;margin:auto;padding:18px 16px 40px}
 <main id="board" hidden>
 <div class="bar"><button class="main" id="add">Thêm tài khoản</button><button id="exp">Lưu bản dự phòng</button><button id="imp">Mở bản dự phòng</button><input type="file" id="file" accept=".json,application/json" hidden><button id="out">Khóa</button><p id="msg" role="status"></p></div>
 <style>
-.row{display:grid;grid-template-columns:minmax(80px,.6fr) minmax(180px,1.5fr) minmax(196px,1fr) 106px 222px 222px 158px 60px;gap:8px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(70px,.6fr) minmax(160px,1.5fr) minmax(196px,1fr) 106px 222px 222px 158px 60px 52px;gap:8px;align-items:end;margin:0 -10px;padding:14px 10px;border-bottom:1px solid var(--line)}
 .row label>span,.row .cap{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .row input:not([type=checkbox]){width:100%;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
 .row .now{display:flex;gap:9px;align-items:center;height:44px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -59,8 +59,10 @@ main{max-width:1600px;margin:auto;padding:18px 16px 40px}
 .st{height:44px;display:flex;align-items:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .st.ok{background:var(--slab);color:#101418;border-radius:8px;padding:0 12px;justify-self:start}
 .del{padding:0 8px;width:100%}.del.sure{border-color:var(--warn);color:var(--warn);font-weight:700}
-@media(max-width:1319px){.row{grid-template-columns:1fr 1.3fr 1.5fr 175px;gap:12px}.f-del{order:1;justify-self:end;width:84px}.f-now,.f-used,.f-reset,.f-st{order:2}}
-@media(max-width:760px){.row{grid-template-columns:1fr 1fr}.f-name{order:-2}.f-st{order:-1;justify-self:end}.f-email,.f-pass,.f-used,.f-reset{grid-column:span 2}.f-del{order:3;grid-column:2}}
+@media(max-width:1349px){.row{grid-template-columns:1fr 1.3fr 1.5fr 175px;gap:12px}.f-del{order:1;justify-self:end;width:84px}.f-now,.f-used,.f-reset,.f-st{order:2}.f-hard{order:3;grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-direction:row-reverse;justify-content:flex-end}.row .f-hard>span{font-size:16px;color:inherit;margin:0}.f-hard input{margin:0}}
+@media(max-width:760px){.row{grid-template-columns:1fr 1fr}.f-name{order:-2}.f-st{order:-1;justify-self:end}.f-email,.f-pass,.f-used,.f-reset{grid-column:span 2}.f-del{order:4;grid-column:2}}
+.row.hard{background:light-dark(#ffd9d0,#4d2019)}.row.hard .st.ok{background:light-dark(#b3260e,#ffab9a);color:light-dark(#fff,#33100a)}
+.f-hard{cursor:pointer;text-align:center}.f-hard input{width:26px;height:26px;margin:9px 0;accent-color:#c8310f}
 .pw{display:flex;gap:6px}.pw button{padding:0 9px;font-size:14px;flex:none}.hide{-webkit-text-security:disc}
 #old{border:2px solid var(--slab);border-radius:8px;padding:14px;margin:12px 0}#old p{margin:0 0 10px}#old input{height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
 .note{color:var(--mute);max-width:70ch}
@@ -68,8 +70,8 @@ main{max-width:1600px;margin:auto;padding:18px 16px 40px}
 <form id="old" hidden><p id="oldt"></p><div class="bar"><input id="oldp" type="password" autocomplete="off" aria-label="Mật khẩu cũ" placeholder="Mật khẩu cũ"><button class="main">Lấy dữ liệu</button><button type="button" id="oldx">Để sau</button></div></form>
 <div id="rows"></div>
 <p id="empty" class="note" hidden>Chưa có tài khoản nào. Bấm "Thêm tài khoản" hoặc "Mở bản dự phòng" từ bảng cũ.</p>
-<p class="note">Hết lượt hôm nay thì tích "Bây giờ". Hết từ hôm trước thì chọn ngày giờ ở "Dùng gần nhất". Nếu Muse ghi ngày khác, sửa ở "Ngày mở lại". Bảng tự đồng bộ giữa các máy và đã mã hóa bằng mật khẩu của bạn.</p>
+<p class="note">Hết lượt hôm nay thì tích "Bây giờ". Hết từ hôm trước thì chọn ngày giờ ở "Dùng gần nhất". Nếu Muse ghi ngày khác, sửa ở "Ngày mở lại". Tài khoản cần xác thực, khó tạo video thì tích "Khó tạo", cả dòng đổi sang màu đỏ. Bảng tự đồng bộ giữa các máy và đã mã hóa bằng mật khẩu của bạn.</p>
 </main>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>
