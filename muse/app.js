@@ -8,6 +8,7 @@ let box=null,key=null,pass='',data=[],gone={},uid='',stop=null,dirty=0,saving=fa
 cloud.init(config);
 const pad=n=>String(n).padStart(2,'0');
 const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const stamp=t=>{const d=new Date(t);return day(t)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
 const left=ms=>{const m=Math.ceil(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return (d?d+' ngày ':'')+(d||h?h+' giờ ':'')+m%60+' phút'};
 const say=(t,b)=>{$('msg').textContent=t;$('msg').className=b?'bad':''};
 const num=v=>Number.isFinite(v)&&v>0?v:0,str=v=>v==null?'':String(v);
@@ -71,8 +72,8 @@ function view(r){
   const show=el('button',{type:'button',textContent:'Hiện',onclick(){show.textContent=p.classList.toggle('hide')?'Hiện':'Ẩn'}});
   const copy=el('button',{type:'button',textContent:'Chép',async onclick(){try{await navigator.clipboard.writeText(v.r.pass);copy.textContent='Xong';setTimeout(()=>copy.textContent='Chép',1200)}catch(e){say('Trình duyệt không cho chép. Bấm Hiện rồi chép tay.',true)}}});
   v.box=el('input',{type:'checkbox',onchange(){const x=v.r;if(v.box.checked){v.prev=[x.used,x.reset];x.used=Date.now();x.reset=x.used+WEEK}else{[x.used,x.reset]=v.prev||[0,0];v.prev=null}touch(x)}});
-  v.used=el('input',{type:'date',onchange(){const now=Date.now(),s=v.used.value;let t=s?new Date(s+'T23:59').getTime():0;if(s===day(now))t=now;if(t>now||t<0)return;v.prev=null;v.r.used=t;v.r.reset=t?t+WEEK:0;touch(v.r)},onblur(){if(v.used.value>day(Date.now()))say('Ngày dùng gần nhất không thể ở tương lai.',true);setTimeout(tick)}});
-  v.reset=el('input',{type:'date',onchange(){const t=v.reset.value?new Date(v.reset.value+'T00:00').getTime():0;if(t>=0){v.r.reset=t;touch(v.r)}},onblur(){setTimeout(tick)}});
+  v.used=el('input',{type:'datetime-local',onchange(){const now=Date.now(),s=v.used.value;const t=s?new Date(s).getTime():0;if(t>now||t<0)return;v.prev=null;v.r.used=t;v.r.reset=t?t+WEEK:0;touch(v.r)},onblur(){if(v.used.value>stamp(Date.now()))say('Giờ dùng gần nhất không thể ở tương lai.',true);setTimeout(tick)}});
+  v.reset=el('input',{type:'datetime-local',onchange(){const t=v.reset.value?new Date(v.reset.value).getTime():0;if(t>=0){v.r.reset=t;touch(v.r)}},onblur(){setTimeout(tick)}});
   v.used.setAttribute('aria-label','Dùng gần nhất');v.reset.setAttribute('aria-label','Ngày mở lại');v.st=el('div',{});
   const del=el('button',{type:'button',className:'del',textContent:'Xóa',onclick(){if(del.classList.toggle('sure')){del.textContent='Xóa hẳn';setTimeout(()=>{del.classList.remove('sure');del.textContent='Xóa'},4000)}else{gone[v.r.id]=Date.now();data=data.filter(x=>x!==v.r);draw();save()}}});
   v.el=el('div',{className:'row'},wrap('f-name','Tên',field('name','Tên')),wrap('f-email','Email',field('email','Email','email')),wrap('f-pass','Mật khẩu',el('div',{className:'pw'},p,show,copy)),
@@ -90,7 +91,7 @@ function tick(){
   if(!key)return;const now=Date.now(),wait=[];
   for(const v of views.values()){
     const d=v.r,w=d.reset>now;if(w)wait.push(d);
-    for(const k of ['name','email','pass'])put(v[k],d[k]);put(v.used,d.used?day(d.used):'');put(v.reset,w?day(d.reset):'');
+    for(const k of ['name','email','pass'])put(v[k],d[k]);put(v.used,d.used?stamp(d.used):'');put(v.reset,w?stamp(d.reset):'');
     v.box.checked=w&&day(d.used)===day(now);const s=w?left(d.reset-now):'Dùng được';if(v.st.textContent!==s)v.st.textContent=s;v.st.className='st'+(w?'':' ok');
   }
   $('empty').hidden=data.length>0;$('sum').textContent='Dùng được '+(data.length-wait.length)+'/'+data.length+' tài khoản';
