@@ -75,7 +75,7 @@ function view(r){
   v.used=el('input',{type:'datetime-local',onchange(){const now=Date.now(),s=v.used.value;const t=s?new Date(s).getTime():0;if(t>now||t<0)return;v.prev=null;v.r.used=t;v.r.reset=t?t+WEEK:0;touch(v.r)},onblur(){if(v.used.value>stamp(Date.now()))say('Giờ dùng gần nhất không thể ở tương lai.',true);setTimeout(tick)}});
   v.reset=el('input',{type:'datetime-local',onchange(){const t=v.reset.value?new Date(v.reset.value).getTime():0;if(t>=0){v.r.reset=t;touch(v.r)}},onblur(){setTimeout(tick)}});
   v.used.setAttribute('aria-label','Dùng gần nhất');v.reset.setAttribute('aria-label','Ngày mở lại');v.st=el('div',{});
-  v.hard=el('input',{type:'checkbox',title:'Cần xác thực, khó tạo video',onchange(){v.r.hard=v.hard.checked;touch(v.r)}});v.hard.setAttribute('aria-label','Cần xác thực, khó tạo video');
+  v.hard=el('input',{type:'checkbox',title:'Cần xác thực, khó tạo video',onchange(){v.r.hard=v.hard.checked;draw();touch(v.r)}});v.hard.setAttribute('aria-label','Cần xác thực, khó tạo video');
   const del=el('button',{type:'button',className:'del',textContent:'Xóa',onclick(){if(del.classList.toggle('sure')){del.textContent='Xóa hẳn';setTimeout(()=>{del.classList.remove('sure');del.textContent='Xóa'},4000)}else{gone[v.r.id]=Date.now();data=data.filter(x=>x!==v.r);draw();save()}}});
   v.el=el('div',{className:'row'},wrap('f-name','Tên',field('name','Tên')),wrap('f-email','Email',field('email','Email','email')),wrap('f-pass','Mật khẩu',el('div',{className:'pw'},p,show,copy)),
     wrap('f-now','Hết lượt',el('label',{className:'now'},v.box,'Bây giờ')),wrap('f-used','Dùng gần nhất',v.used),wrap('f-reset','Ngày mở lại',v.reset),wrap('f-st','Còn lại',v.st),el('div',{className:'f-del'},del),el('label',{className:'f-hard',title:'Cần xác thực, khó tạo video'},el('span',{textContent:'Khó tạo'}),v.hard));
@@ -84,7 +84,8 @@ function view(r){
 function draw(){
   const ids=new Set(data.map(r=>r.id));
   for(const [id,v] of views)if(!ids.has(id)){v.el.remove();views.delete(id)}
-  data.forEach((r,i)=>{let v=views.get(r.id);if(v)v.r=r;else views.set(r.id,v=view(r));if($('rows').children[i]!==v.el)$('rows').insertBefore(v.el,$('rows').children[i]||null)});
+  // Tài khoản đánh dấu "Khó tạo" nằm cuối danh sách, còn lại giữ nguyên thứ tự
+  [...data.filter(r=>!r.hard),...data.filter(r=>r.hard)].forEach((r,i)=>{let v=views.get(r.id);if(v)v.r=r;else views.set(r.id,v=view(r));if($('rows').children[i]!==v.el)$('rows').insertBefore(v.el,$('rows').children[i]||null)});
   tick();
 }
 const put=(i,v)=>{if(i!==document.activeElement&&i.value!==v)i.value=v};
